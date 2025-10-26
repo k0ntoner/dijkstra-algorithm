@@ -1,0 +1,35 @@
+cabal-version:      3.0
+
+name:               dijkstra-algorithm
+version:            0.1.0.0
+license:            MIT
+license-file:       LICENSE
+author:             k0ntoner
+maintainer:         andrew4kot@gmail.com
+build-type:         Simple
+extra-doc-files:    CHANGELOG.md
+
+common warnings
+    ghc-options: -Wall -threaded -rtsopts -with-rtsopts=-N
+
+executable dijkstra-algorithm
+    import:           warnings
+    main-is:          Main.hs
+    hs-source-dirs:   src
+    other-modules:
+        Algorithm.Node
+        Algorithm.Queue
+        Algorithm.SynchronizedQueue
+        Algorithm.DijkstraAlgorithm
+        Algorithm.ParallelDijkstraAlgorithm
+    build-depends:
+        base ^>=4.18.1.0,
+        containers >=0.6,
+        random >=1.2,
+        time >=1.12,
+        mtl >=2.3,
+        criterion,
+        deepseq,
+        array
+    default-language: Haskell2010
+
