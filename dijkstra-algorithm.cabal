@@ -33,3 +33,31 @@ executable dijkstra-algorithm
         array
     default-language: Haskell2010
 
+test-suite dijkstra-algorithm-test
+  type: exitcode-stdio-1.0
+  hs-source-dirs: test
+  main-is: Spec.hs
+  build-depends: base, hspec, dijkstra-algorithm
+  default-language: Haskell2010
+
+library
+  import:           warnings
+  exposed-modules:
+      Algorithm.Node
+      Algorithm.Queue
+      Algorithm.SynchronizedQueue
+      Algorithm.DijkstraAlgorithm
+      Algorithm.ParallelDijkstraAlgorithm
+  hs-source-dirs:   src
+  build-depends:
+      base ^>=4.18.1.0,
+      containers >=0.6,
+      random >=1.2,
+      time >=1.12,
+      mtl >=2.3,
+      criterion,
+      deepseq,
+      array
+  default-language: Haskell2010
+
+

@@ -25,14 +25,14 @@ main = do
   evaluate (force adjacencyMatrix)
   putStrLn $ printf "Adjacency matrix: %dx%d" size size
 
-  -- === Single thread Dijkstra ===
+  -- Single thread Dijkstra
   start1 <- getCurrentTime
-  let shortestPathSingle = Single.getShortestPath adjacencyMatrix
+  shortestPathSingle <- evaluate (force (Single.getShortestPath adjacencyMatrix))
   end1 <- getCurrentTime
   putStrLn $ printf "SingleThread: %d (%.3f ms)"
     shortestPathSingle (realToFrac (diffUTCTime end1 start1) * 1000 :: Double)
 
-  -- === Parallel Dijkstra ===
+  -- Parallel Dijkstra
   queue <- newQueue
   nodesArray <- Parallel.initializeNodes size
   pool <- Parallel.createThreadPool numThreads
@@ -44,7 +44,7 @@ main = do
   putStrLn $ printf "MultiThread: %d (%.3f ms)"
     shortestPathParallel (realToFrac (diffUTCTime end2 start2) * 1000 :: Double)
 
--- === Graph generator ===
+-- Graph generator
 generateDenseGraph :: Int -> Int -> Int -> IO Matrix
 generateDenseGraph size minW maxW = do
   let gen = mkStdGen 42
